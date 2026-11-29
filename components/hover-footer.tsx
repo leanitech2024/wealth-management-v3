@@ -111,6 +111,12 @@ const contactInfo = [
   },
   {
     id: crypto.randomUUID(),
+    icon: <Phone className='stroke-primary size-6' />,
+    text: '+91 9710713140',
+    href: 'tel:+919710713140',
+  },
+  {
+    id: crypto.randomUUID(),
     icon: <IconMap2 className='stroke-primary size-6 lg:size-10' />,
     // text: 'Thoraipakkam, Chennai, Tamilnadu - 600097, India',
     text: 'Perungudi, Chennai, 600096, India',

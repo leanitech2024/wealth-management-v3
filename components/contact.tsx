@@ -7,29 +7,52 @@ const contactInfo = [
     id: 'email',
     title: 'Email',
     description: 'Our friendly team is here to help.',
-    href: 'mailto:info@ascentwealth.in',
+    links: [
+      {
+        label: 'info@ascentwealth.in',
+        href: 'mailto:info@ascentwealth.in',
+      },
+    ],
     icon: MailIcon,
   },
   {
     id: 'live-chat',
     title: 'Live chat',
     description: 'Our friendly team is here to help.',
-    href: 'https://api.whatsapp.com/send/?phone=919841013668&text&type=phone_number&app_absent=0',
+    links: [
+      {
+        label: 'Start new chat',
+        href: 'https://api.whatsapp.com/send/?phone=919841013668&text&type=phone_number&app_absent=0',
+      },
+    ],
     icon: MessageCircle,
   },
   {
     id: 'office',
     title: 'Office',
     description: 'Come say hello at our office HQ.',
-    // href: 'https://www.google.com/maps/place/Thoraipakkam,+Tamil+Nadu+600097/@13.5126456,79.7806643,103588m/data=!3m1!1e3!4m6!3m5!1s0x3a525cfbde1d0251:0xcafd9a078a3c9270!8m2!3d12.9416037!4d80.2362096!16s%2Fm%2F0287fjs?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoKLDEwMDc5MjA3M0gBUAM%3D',
-    href: 'https://maps.app.goo.gl/UggnToKg1n3v7eeS9',
+    links: [
+      {
+        label: 'Perungudi, Chennai, 600096, India',
+        href: 'https://maps.app.goo.gl/UggnToKg1n3v7eeS9',
+      },
+    ],
     icon: MapPinIcon,
   },
   {
     id: 'phone',
     title: 'Phone',
     description: 'Mon-Fri from 8am to 5pm.',
-    href: 'tel:+917305953668',
+    links: [
+      {
+        label: '+91 7305953668',
+        href: 'tel:+917305953668',
+      },
+      {
+        label: '+91 97107 13140',
+        href: 'tel:+919710713140',
+      },
+    ],
     icon: PhoneIcon,
   },
 ];
@@ -69,19 +92,22 @@ export default function Contact() {
                 <p className='text-muted-foreground text-xs md:text-sm lg:text-base'>
                   {contact.description}
                 </p>
-                <Link
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className='font-medium text-primary block'
-                  href={contact.href}>
-                  {contact.id === 'email'
-                    ? '' + contact.href.replace('mailto:', '')
-                    : contact.id === 'phone'
-                      ? '' + contact.href.replace('tel:', '')
-                      : contact.id === 'office'
-                        ? 'Perungudi, Chennai, 600096, India'
-                        : 'Start new chat'}
-                </Link>
+                <div className='space-y-1'>
+                  {contact.links.map((link) => (
+                    <Link
+                      key={link.href}
+                      target={link.href.startsWith('http') ? '_blank' : undefined}
+                      rel={
+                        link.href.startsWith('http')
+                          ? 'noopener noreferrer'
+                          : undefined
+                      }
+                      className='font-medium text-primary block hover:underline'
+                      href={link.href}>
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
