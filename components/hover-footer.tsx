@@ -106,14 +106,14 @@ const contactInfo = [
   {
     id: crypto.randomUUID(),
     icon: <Phone className='stroke-primary size-6' />,
-    text: '+91 7305953668',
-    href: 'tel:+917305953668',
+    text: '+91 97107 13140',
+    href: 'tel:+919710713140',
   },
   {
     id: crypto.randomUUID(),
     icon: <Phone className='stroke-primary size-6' />,
-    text: '+91 9710713140',
-    href: 'tel:+919710713140',
+    text: '+91 73059 53668',
+    href: 'tel:+917305953668',
   },
   {
     id: crypto.randomUUID(),

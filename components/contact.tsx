@@ -45,12 +45,12 @@ const contactInfo = [
     description: 'Mon-Fri from 8am to 5pm.',
     links: [
       {
-        label: '+91 7305953668',
-        href: 'tel:+917305953668',
-      },
-      {
         label: '+91 97107 13140',
         href: 'tel:+919710713140',
+      },
+      {
+        label: '+91 73059 53668',
+        href: 'tel:+917305953668',
       },
     ],
     icon: PhoneIcon,
