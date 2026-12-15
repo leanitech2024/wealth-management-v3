@@ -17,6 +17,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 1,
     },
+    ...[
+      '/mutual-funds-sif',
+      '/aif',
+      '/portfolio-management-services',
+      '/gift-city',
+      '/insurance',
+    ].map((path) => ({
+      url: `${BASE_URL}${path}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
     ...(posts.map((post) => ({
       url: `${BASE_URL}/blogs/${post.slug}`,
       lastModified: new Date(post.createdAt),

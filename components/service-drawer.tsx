@@ -13,10 +13,11 @@ type ServiceDrawerProps = (typeof services)[number] & {
 };
 
 export const getServiceSlug = (title: string): string => {
-  if (title.includes('Mutual Funds')) return 'mutual-funds';
-  if (title.includes('SIF')) return 'sif-aif-pms';
+  if (title.includes('Mutual')) return 'mutual-funds';
+  if (title === 'AIF' || title.includes('SIF')) return 'aif';
+  if (title.includes('Portfolio Management Services')) return 'pms';
   if (title.includes('GIFT City')) return 'gift-city';
-  if (title.includes('Corporate FDs')) return 'corporate-fds';
+  if (title.includes('Fixed Income') || title.includes('Corporate FDs')) return 'fixed-income';
   if (title.includes('Insurance')) return 'insurance';
   if (title.includes('Estate Planning')) return 'estate-planning';
   if (title.includes('Goal Based')) return 'goal-planning';
@@ -30,9 +31,11 @@ export default function ServiceDrawer(props: ServiceDrawerProps) {
     triggerVariant = 'link',
     triggerText = 'Know more',
     showIcon = false,
+    href,
   } = props;
 
   const slug = getServiceSlug(props.title);
+  const targetHref = href || `/?service=${slug}`;
 
   return (
     <ResponsiveButton
@@ -42,7 +45,7 @@ export default function ServiceDrawer(props: ServiceDrawerProps) {
         triggerClassName ||
         'underline underline-offset-2 hover:no-underline h-fit! px-0! rounded-none!'
       }>
-      <Link scroll={false} href={`/?service=${slug}`}>
+      <Link scroll={Boolean(href)} href={targetHref}>
         {triggerText} {showIcon && <ArrowRightIcon className='size-4' />}
       </Link>
     </ResponsiveButton>

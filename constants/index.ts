@@ -273,14 +273,23 @@ export const plannings = [
     direction: 'left',
   },
 ];
-export const services = [
+export const services: {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string[];
+  cover: string;
+  quote: string;
+  href?: string;
+}[] = [
   {
     id: crypto.randomUUID(),
-    title: 'Mutual Funds',
+    title: 'Mutual and SIF',
     subtitle: 'Salutations from Ascent Wealth!',
+    href: '/mutual-funds-sif',
     description: [
-      `At Ascent Wealth, we are dedicated to providing you with individualized assistance and services support as you navigate the world of mutual funds.`,
-      `The smarter way to achieve higher returns and beat inflation will beinvesting in mutual funds through Systematic Investment Plan (SIP).`,
+      `At Ascent Wealth, we are dedicated to providing you with individualized assistance and services support as you navigate the world of mutual funds and Specialised Investment Funds (SIF).`,
+      `The smarter way to achieve higher returns and beat inflation will be investing in mutual funds through Systematic Investment Plan (SIP).`,
       `Equity Mutual Funds over a stretched period of years with flawless goal based financial plan gives us back inflation adjusted returns.`,
       `SIP is a way of investing through which Investors can be benefited by rupee cost averaging and power of compounding in the long term. There are benefits such as tax saving and other tax concessions available in investing through mutual funds.
       We provide regular updates on your investments and provide rapid and effective customer support throughout your investing journey with us. As your trusted Mutual Funds Distributor, Ascent Wealth can assist you with our long-term actionable solutions that will help you achieve targeted wealth and financial freedom.
@@ -292,18 +301,13 @@ export const services = [
   },
   {
     id: crypto.randomUUID(),
-    title: 'SIF, AIF, PMS',
+    title: 'AIF',
     subtitle: 'Access to Advanced Investment Strategies!',
+    href: '/aif',
     description: [
-      `
-      For investors seeking opportunities beyond traditional mutual funds, Ascent Wealth provides access to Specialised Investment Funds (SIF), Alternative Investment Funds (AIF), and Portfolio Management Services (PMS).
-      `,
-      `
-      These regulated investment solutions are designed for higher ticket allocations and offer exposure to advanced strategies such as long-short equity, private markets, structured opportunities, and concentrated portfolio management.
-      `,
-      `
-        With minimum investment thresholds starting from ₹10 lakhs for SIF, ₹50 lakhs for PMS, and ₹1 crore for AIF (as per regulatory guidelines), these options are suitable for investors looking to diversify, enhance portfolio efficiency, and access professionally managed strategies aligned with their long-term wealth objectives.
-      `,
+      `Alternative Investment Funds (AIFs) offer access to investment strategies and asset classes beyond traditional mutual funds, including private equity, private debt, venture capital, real assets, and structured opportunities.`,
+      `An AIF is a privately pooled investment vehicle that collects funds from eligible investors and invests them according to a defined strategy under SEBI's AIF framework across Category I, Category II, and Category III.`,
+      `For most AIF schemes, the general minimum investment is ₹1 crore per investor (with regulatory exceptions). Understand the categories, structures, tenure, liquidity, and risks before deciding whether an AIF belongs in your portfolio.`,
     ],
     cover:
       '/images/services/sif.jpeg',
@@ -311,8 +315,23 @@ export const services = [
   },
   {
     id: crypto.randomUUID(),
+    title: 'Portfolio Management Services',
+    subtitle: 'Your portfolio. A defined investment mandate.',
+    href: '/portfolio-management-services',
+    description: [
+      `Portfolio Management Services (PMS) are investment services offered by SEBI-registered portfolio managers. Unlike a mutual fund, where investors hold units in a pooled scheme, a PMS client holds a separately managed portfolio of securities in their own account, according to the agreed mandate.`,
+      `Available across Discretionary, Non-discretionary, and Advisory models, PMS provides a personalised investment structure with portfolio-level reporting and disclosures.`,
+      `SEBI's general minimum investment requirement for PMS is ₹50 lakh per client in funds or securities. Understand the approach, concentration, fees, and risks before deciding whether PMS fits your financial plan.`,
+    ],
+    cover:
+      '/images/services/384eq.jpg',
+    quote: `"The big money is not in buying and selling, but in the waiting" - Charlie Munger`,
+  },
+  {
+    id: crypto.randomUUID(),
     title: 'GIFT City: India’s Global Investment Gateway',
     subtitle: 'Connecting Resident Indians & NRIs to Worldwide Wealth Opportunities',
+    href: '/gift-city',
     description: [
       `GIFT City (Gujarat International Finance Tec‑City) is India’s first and only International Financial Services Centre (IFSC) — a globally benchmarked financial zone that operates in foreign currency, enjoys a favorable tax regime, and is regulated by a single unified authority (IFSCA).  It effectively functions as an onshore–offshore bridge, enabling seamless outbound and inbound capital flows.`,
       `GIFT City in India serves as a modern, globally aligned financial zone enabling both outbound and inbound investment flows.`,
@@ -341,11 +360,10 @@ export const services = [
   },
   {
     id: crypto.randomUUID(),
-    title: 'Corporate FDs, Bonds, NCDs and LAS(Loan Against Securities)',
+    title: 'Fixed Income',
     subtitle: 'An alternative to Traditional Investments!',
     description: [
-      `We at Ascent Wealth recognize the value of steady and dependable investment options. 
-      To protect your money, we handpick reliable businesses with a proven track record.`,
+      `We at Ascent Wealth recognize the value of steady and dependable investment options including Corporate FDs, Bonds, NCDs, and Loan Against Securities (LAS). To protect your money, we handpick reliable businesses with a proven track record.`,
       `We suggest clients Debt funds which are schemes with an investment objective that limits the fund house to investments in debt securities like Treasury Bills, Government securities, Bonds and Debentures etc.`,
       `It comprises of interest income and capital appreciation, due to changes in market dynamics.
       Debt funds are minimal risk profile funds that seek to generate fixed current income to investors.
@@ -362,14 +380,15 @@ export const services = [
   },
   {
     id: crypto.randomUUID(),
-    title: 'Life and Health Insurance',
+    title: 'Insurance',
     subtitle: 'Secure the future of your loved ones!',
+    href: '/insurance',
     description: [
-      `At Ascent Wealth, we remain committed to serve families with Healthcare and Life Insurance covers to protect them from hard times as these are compulsory choice to insulate from unknown risks.`,
+      `At Ascent Wealth, we remain committed to serve families with Life and Health Insurance covers to protect them from hard times as these are a compulsory choice to insulate from unknown risks.`,
       `We are dedicated to delivering both life and health Insurance protection and serving customers in their hard times these become a perfect choice for your family's health and wellness coupled with strong social relevance by securing our customers' financial future.`,
       `Super Term Plan - A term plan is a life insurance product that covers your family's needs and gives you an increasing Sum Assured option to cope with the rising inflation.`,
       `Associated with leading Health Insurance companies and with our customer centric approach for the satisfaction and smiles of our clients we stretch ourselves and go beyond the ordinary whenever they face medical challenges.We assist clients with good health insurance cover that gives peace of mind and the freedom to protect from the ever increasing medical costs.
-      Consider Ascent Wealth as your trusted insurance advisor for your Life and Healt Insurance requirements for protection and financial security.`,
+      Consider Ascent Wealth as your trusted insurance advisor for your Life and Health Insurance requirements for protection and financial security.`,
     ],
     cover:
       '/images/services/insurance.jpeg',

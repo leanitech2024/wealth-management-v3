@@ -27,7 +27,7 @@ const jsonLd: WithContext<FinancialService> = {
   },
   contactPoint: {
     '@type': 'ContactPoint',
-    telephone: '+91-7305953668',
+    telephone: ['+91-9710713140', '+91-7305953668'],
     contactType: 'customer support',
     email: 'info@ascentwealth.in',
   },

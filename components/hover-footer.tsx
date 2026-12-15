@@ -26,32 +26,32 @@ const footerLinks = [
       {
         id: crypto.randomUUID(),
         label: 'Best Mutual Funds & SIF Distributor in Chennai',
-        href: '/?service=mutual-funds',
+        href: '/mutual-funds-sif',
       },
       {
         id: crypto.randomUUID(),
         label: 'Best Portfolio Management Services Best PMS Distributor in Chennai',
-        href: '/?service=sif-aif-pms',
+        href: '/portfolio-management-services',
       },
       {
         id: crypto.randomUUID(),
         label: 'Best Alternative Investment Fund (AIF) in Chennai',
-        href: '/?service=sif-aif-pms',
+        href: '/aif',
       },
       {
         id: crypto.randomUUID(),
         label: 'Best Gift City Global Investments in Chennai',
-        href: '/?service=gift-city',
+        href: '/gift-city',
       },
       {
         id: crypto.randomUUID(),
         label: 'Best Wealth Management Company in Chennai',
-        href: '/?service=sif-aif-pms',
+        href: '/portfolio-management-services',
       },
       {
         id: crypto.randomUUID(),
         label: 'Best Insurance Agency in Chennai',
-        href: '/?service=insurance',
+        href: '/insurance',
       },
       {
         id: crypto.randomUUID(),
@@ -61,7 +61,7 @@ const footerLinks = [
       {
         id: crypto.randomUUID(),
         label: 'Best Retirement Financial Planning Services in Chennai',
-        href: '/?service=mutual-funds',
+        href: '/mutual-funds-sif',
       },
     ],
   },

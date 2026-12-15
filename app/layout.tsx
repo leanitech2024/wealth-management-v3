@@ -67,7 +67,7 @@ export const metadata: Metadata = {
         alt: 'Ascent Wealth',
       },
     ],
-    phoneNumbers: ['+917305953668'],
+    phoneNumbers: ['+919710713140', '+917305953668'],
     emails: ['info@ascentwealth.in', 'ascentwealth.invest@gmail.com'],
     siteName: 'Ascent Wealth',
     locale: 'en_US',
