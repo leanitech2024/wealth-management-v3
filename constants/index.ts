@@ -296,7 +296,7 @@ export const services: {
       Mutual funds are the only investment option which provides you with the ability to invest across different asset classes with minimum to moderate to elevated risk depending upon your risk-taking ability.`,
     ],
     cover:
-      '/images/services/mutual-funds.jpeg',
+      '/images/services/mutual-funds-sif.jpg',
     quote: `"The big money is not in buying and selling, but in the waiting" - Charlie Munger`,
   },
   {
@@ -310,7 +310,7 @@ export const services: {
       `For most AIF schemes, the general minimum investment is ₹1 crore per investor (with regulatory exceptions). Understand the categories, structures, tenure, liquidity, and risks before deciding whether an AIF belongs in your portfolio.`,
     ],
     cover:
-      '/images/services/sif.jpeg',
+      '/images/services/aif.jpg',
     quote: `"The big money is not in buying and selling, but in the waiting" - Charlie Munger`,
   },
   {
@@ -324,7 +324,7 @@ export const services: {
       `SEBI's general minimum investment requirement for PMS is ₹50 lakh per client in funds or securities. Understand the approach, concentration, fees, and risks before deciding whether PMS fits your financial plan.`,
     ],
     cover:
-      '/images/services/384eq.jpg',
+      '/images/services/pms.jpg',
     quote: `"The big money is not in buying and selling, but in the waiting" - Charlie Munger`,
   },
   {
@@ -355,7 +355,7 @@ export const services: {
       `GIFT City enables globally diversified investing for Indians and globally simplified India investing for NRIs — all within a modern, tax-efficient, internationally aligned financial ecosystem.`
     ],
     cover:
-      '/images/services/gift-city.jpeg',
+      '/images/services/gift-city.jpg',
     quote: `"The fundamental law of investing is the uncertainty of the future" - Peter L. Bernstein`,
   },
   {
@@ -375,7 +375,7 @@ export const services: {
       `• Retained Ownership: You continue to own the assets, meaning you still receive all dividends, bonuses, and compounding growth while the assets are pledged.`,
     ],
     cover:
-      '/images/services/corporate.jpeg',
+      '/images/services/fixed-income.jpg',
     quote: `"When it's obvious that the goals cannot be reached, don't adjust the goals, adjust the action steps" - Confucius`,
   },
   {
@@ -391,7 +391,7 @@ export const services: {
       Consider Ascent Wealth as your trusted insurance advisor for your Life and Health Insurance requirements for protection and financial security.`,
     ],
     cover:
-      '/images/services/insurance.jpeg',
+      '/images/services/insurance.jpg',
     quote: `"The fundamental law of investing is the uncertainty of the future" - Peter L. Bernstein`,
   },
   {
@@ -408,7 +408,7 @@ export const services: {
       `"Ultimately the decisions you make about your estate are yours alone".`,
     ],
     cover:
-      '/images/services/estate.jpeg',
+      '/images/services/estate-planning.jpg',
     quote: `"It's not how much money you make but how much money you can keep, how hard it works for you and how many generations you keep it for" - Robert Kiyosaki`,
   },
   {

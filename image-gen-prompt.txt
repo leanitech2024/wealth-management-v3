@@ -1,0 +1,2 @@
+Generate blog thumbnail using the doc details
+dont generate any logos

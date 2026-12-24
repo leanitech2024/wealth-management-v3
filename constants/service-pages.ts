@@ -21,10 +21,16 @@ export interface ServiceFaqItem {
   answer: string;
 }
 
+export interface ServiceImage {
+  src: string;
+  alt: string;
+}
+
 export interface ServicePageSection {
   eyebrow: string;
   heading: string;
   subheading?: string;
+  image?: ServiceImage;
   paragraphs?: string[];
   bullets?: ServiceHighlightItem[];
   cards?: ServiceHighlightItem[];
@@ -54,6 +60,7 @@ export interface ServicePageData {
     primaryCta: { label: string; href: string };
     secondaryCta?: { label: string; href: string };
     highlights?: string[];
+    image?: ServiceImage;
   };
   sections: ServicePageSection[];
   faqs: {
@@ -123,6 +130,10 @@ export const servicePagesData: Record<string, ServicePageData> = {
         heading: 'Find an investment approach that fits your goals.',
         subheading:
           'There is no single mutual fund category that suits every investor. Each follows a different investment approach, asset allocation and risk profile.',
+        image: {
+          src: '/images/services/pages/mf-categories.jpeg',
+          alt: 'Diverse Investment Choices: Equity, Debt, Hybrid, Life Cycle, and Passive Mutual Funds',
+        },
         cards: [
           {
             title: 'Equity Funds',
@@ -154,6 +165,10 @@ export const servicePagesData: Record<string, ServicePageData> = {
       {
         eyebrow: '04 / SIF Explained',
         heading: 'A more specialised approach to investing.',
+        image: {
+          src: '/images/services/pages/mf-sif.jpeg',
+          alt: 'Specialised Investment Fund (SIF) strategy illustration',
+        },
         paragraphs: [
           "The investment landscape continues to evolve. For investors seeking strategies beyond conventional mutual fund offerings, Specialised Investment Funds (SIFs) introduce a distinct category within India's regulated mutual fund ecosystem.",
           'SIFs allow eligible asset management companies to offer specialised investment strategies, including certain long-short approaches, subject to applicable conditions. They are designed for investors who understand the complexities of specialised strategies and are comfortable evaluating their associated risks.',
@@ -179,6 +194,10 @@ export const servicePagesData: Record<string, ServicePageData> = {
       {
         eyebrow: '05 / Comparison',
         heading: 'Mutual Funds vs SIF: two investment avenues, different levels of complexity.',
+        image: {
+          src: '/images/services/pages/mf-comparison.jpeg',
+          alt: 'Traditional Funds vs Specialised Funds comparison',
+        },
         comparison: {
           headers: ['Feature', 'Mutual Funds', 'SIF'],
           rows: [
@@ -361,6 +380,10 @@ export const servicePagesData: Record<string, ServicePageData> = {
       {
         eyebrow: '02 / What is an AIF?',
         heading: 'A different structure for a different investment opportunity.',
+        image: {
+          src: '/images/services/pages/aif-what.jpeg',
+          alt: 'Private Capital at Work: Private Companies, Real Assets, and Infrastructure',
+        },
         paragraphs: [
           'An Alternative Investment Fund (AIF) is a privately pooled investment vehicle that collects funds from eligible investors and invests them according to a defined strategy. AIFs may invest in areas such as private companies, start-ups, real assets, structured opportunities or market-linked strategies, depending on the fund category and mandate.',
           'AIFs are not a single product. Each fund has its own strategy, tenure, liquidity terms, fees and risk profile.',
@@ -387,6 +410,10 @@ export const servicePagesData: Record<string, ServicePageData> = {
       {
         eyebrow: '03 / The Three AIF Categories',
         heading: 'SEBI AIF Categories',
+        image: {
+          src: '/images/services/pages/aif-categories.jpeg',
+          alt: 'AIF Categories: Category I, Category II, and Category III',
+        },
         cards: [
           {
             title: 'Category I AIF',
@@ -416,6 +443,10 @@ export const servicePagesData: Record<string, ServicePageData> = {
       {
         eyebrow: '05 / What to Understand Before You Commit',
         heading: 'Key considerations when evaluating an AIF',
+        image: {
+          src: '/images/services/pages/aif-journey.jpeg',
+          alt: 'The AIF Journey: Commitment, Fund Tenure, and Liquidity',
+        },
         bullets: [
           {
             title: 'Investment focus',
@@ -524,11 +555,19 @@ export const servicePagesData: Record<string, ServicePageData> = {
         'Professional portfolio management',
         'Risk-led decision making',
       ],
+      image: {
+        src: '/images/services/pages/pms-hero.jpeg',
+        alt: 'Portfolio Management Services (PMS)',
+      },
     },
     sections: [
       {
         eyebrow: '02 / What is PMS?',
         heading: 'Your portfolio. A defined investment mandate.',
+        image: {
+          src: '/images/services/pages/pms-what.jpeg',
+          alt: 'Separately managed portfolio allocation',
+        },
         paragraphs: [
           'Portfolio Management Services (PMS) are investment services offered by SEBI-registered portfolio managers. Unlike a mutual fund, where investors hold units in a pooled scheme, a PMS client holds a separately managed portfolio of securities in their own account, according to the agreed mandate.',
           'The portfolio’s holdings, investment approach, fees and risks depend on the portfolio manager and the specific strategy selected.',
@@ -620,6 +659,10 @@ export const servicePagesData: Record<string, ServicePageData> = {
       {
         eyebrow: '06 / Before You Invest',
         heading: 'What to evaluate before choosing a PMS',
+        image: {
+          src: '/images/services/pages/pms-before-invest.jpeg',
+          alt: 'Evaluating PMS investment philosophy, risks, fees, and reporting',
+        },
         bullets: [
           {
             title: 'Investment philosophy',
@@ -727,11 +770,19 @@ export const servicePagesData: Record<string, ServicePageData> = {
         'Foreign-currency investment options',
         'Eligibility-led access',
       ],
+      image: {
+        src: '/images/services/pages/gift-hero.jpeg',
+        alt: 'GIFT City IFSC connecting India and Global Markets',
+      },
     },
     sections: [
       {
         eyebrow: '02 / What is GIFT City?',
         heading: 'Global financial access, within an Indian IFSC.',
+        image: {
+          src: '/images/services/pages/gift-ecosystem.jpeg',
+          alt: 'Global Financial Ecosystem at GIFT City IFSC',
+        },
         paragraphs: [
           'GIFT City, in Gujarat, is home to India’s first operational International Financial Services Centre (IFSC). The IFSC is a special financial jurisdiction where eligible financial institutions can offer permitted cross-border financial products and services under the IFSCA framework.',
           'It brings banking, capital markets, fund management and insurance activity into one international financial ecosystem. The products available to an investor depend on residency, eligibility, provider and product terms.',
@@ -891,6 +942,10 @@ export const servicePagesData: Record<string, ServicePageData> = {
         'Thoughtful insurance choices can help protect your family, your health and the financial plans you’re working towards. Start with the cover you need—not the product you’re being sold.',
       primaryCta: { label: 'Explore Your Protection Needs', href: '#overview' },
       secondaryCta: { label: 'Speak with Ascent Wealth', href: '?contact=true' },
+      image: {
+        src: '/images/services/pages/insurance-hero.jpeg',
+        alt: 'Protect What Matters with Life & Health Insurance',
+      },
     },
     sections: [
       {
@@ -922,6 +977,10 @@ export const servicePagesData: Record<string, ServicePageData> = {
       {
         eyebrow: '04 / Look Beyond the Premium',
         heading: 'The details that make a difference.',
+        image: {
+          src: '/images/services/pages/insurance-details.jpeg',
+          alt: 'Health insurance coverage checklist: Hospitalisation, Treatment Costs, Day Care Procedures, Cashless Access',
+        },
         bullets: [
           {
             title: 'What is covered?',

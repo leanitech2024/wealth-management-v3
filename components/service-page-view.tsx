@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/card';
 import { ServicePageData } from '@/constants/service-pages';
 import { ArrowLeft, ArrowRight, CheckCircle2, MessageSquare } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 interface ServicePageViewProps {
@@ -30,48 +31,68 @@ export default function ServicePageView({ data }: ServicePageViewProps) {
             Back to Services
           </Link>
 
-          <div className='max-w-3xl space-y-6'>
-            <Badge variant='secondary' className='text-xs uppercase tracking-wider font-semibold'>
-              {data.hero.eyebrow}
-            </Badge>
+          <div
+            className={
+              data.hero.image
+                ? 'grid lg:grid-cols-[1.2fr_0.8fr] gap-10 lg:gap-12 items-center'
+                : 'max-w-3xl'
+            }>
+            <div className='space-y-6'>
+              <Badge variant='secondary' className='text-xs uppercase tracking-wider font-semibold'>
+                {data.hero.eyebrow}
+              </Badge>
 
-            <h1 className='text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground leading-[1.15]'>
-              {data.hero.title}
-            </h1>
+              <h1 className='text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground leading-[1.15]'>
+                {data.hero.title}
+              </h1>
 
-            <p className='text-base sm:text-lg text-muted-foreground leading-relaxed'>
-              {data.hero.description}
-            </p>
+              <p className='text-base sm:text-lg text-muted-foreground leading-relaxed'>
+                {data.hero.description}
+              </p>
 
-            {data.hero.highlights && data.hero.highlights.length > 0 && (
-              <div className='flex flex-wrap gap-2 pt-1'>
-                {data.hero.highlights.map((item) => (
-                  <span
-                    key={item}
-                    className='inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs sm:text-sm text-foreground'>
-                    <CheckCircle2 className='size-3.5 text-primary shrink-0' />
-                    {item}
-                  </span>
-                ))}
-              </div>
-            )}
+              {data.hero.highlights && data.hero.highlights.length > 0 && (
+                <div className='flex flex-wrap gap-2 pt-1'>
+                  {data.hero.highlights.map((item) => (
+                    <span
+                      key={item}
+                      className='inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs sm:text-sm text-foreground'>
+                      <CheckCircle2 className='size-3.5 text-primary shrink-0' />
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              )}
 
-            <div className='flex flex-col sm:flex-row gap-3 pt-2'>
-              <Button size='lg' asChild className='rounded-full gap-2'>
-                <Link href={data.hero.primaryCta.href}>
-                  {data.hero.primaryCta.label}
-                  <ArrowRight className='size-4' />
-                </Link>
-              </Button>
-              {data.hero.secondaryCta && (
-                <Button size='lg' variant='outline' asChild className='rounded-full gap-2'>
-                  <Link href={data.hero.secondaryCta.href}>
-                    <MessageSquare className='size-4' />
-                    {data.hero.secondaryCta.label}
+              <div className='flex flex-col sm:flex-row gap-3 pt-2'>
+                <Button size='lg' asChild className='rounded-full gap-2'>
+                  <Link href={data.hero.primaryCta.href}>
+                    {data.hero.primaryCta.label}
+                    <ArrowRight className='size-4' />
                   </Link>
                 </Button>
-              )}
+                {data.hero.secondaryCta && (
+                  <Button size='lg' variant='outline' asChild className='rounded-full gap-2'>
+                    <Link href={data.hero.secondaryCta.href}>
+                      <MessageSquare className='size-4' />
+                      {data.hero.secondaryCta.label}
+                    </Link>
+                  </Button>
+                )}
+              </div>
             </div>
+
+            {data.hero.image && (
+              <div className='relative mx-auto w-full max-w-md lg:max-w-none aspect-square overflow-hidden rounded-2xl border border-border/80 bg-card shadow-lg'>
+                <Image
+                  src={data.hero.image.src}
+                  alt={data.hero.image.alt}
+                  fill
+                  priority
+                  sizes='(max-width: 1024px) 100vw, 40vw'
+                  className='object-cover'
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -80,27 +101,48 @@ export default function ServicePageView({ data }: ServicePageViewProps) {
       <div id='overview' className='max-w-(--breakpoint-xl) mx-auto px-6 divide-y divide-border/60'>
         {data.sections.map((section) => (
           <section key={section.eyebrow} className='py-12 md:py-16 space-y-8'>
-            <div className='max-w-3xl space-y-3'>
-              <p className='text-xs font-semibold uppercase tracking-widest text-primary'>
-                {section.eyebrow}
-              </p>
-              <h2 className='text-2xl sm:text-3xl font-bold tracking-tight text-foreground'>
-                {section.heading}
-              </h2>
-              {section.subheading && (
-                <p className='text-base text-muted-foreground leading-relaxed'>
-                  {section.subheading}
-                </p>
+            <div
+              className={
+                section.image
+                  ? 'grid lg:grid-cols-[1.2fr_0.8fr] gap-8 lg:gap-12 items-center'
+                  : 'max-w-3xl space-y-6'
+              }>
+              <div className='space-y-6'>
+                <div className='space-y-3'>
+                  <p className='text-xs font-semibold uppercase tracking-widest text-primary'>
+                    {section.eyebrow}
+                  </p>
+                  <h2 className='text-2xl sm:text-3xl font-bold tracking-tight text-foreground'>
+                    {section.heading}
+                  </h2>
+                  {section.subheading && (
+                    <p className='text-base text-muted-foreground leading-relaxed'>
+                      {section.subheading}
+                    </p>
+                  )}
+                </div>
+
+                {section.paragraphs && section.paragraphs.length > 0 && (
+                  <div className='space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed'>
+                    {section.paragraphs.map((para, idx) => (
+                      <p key={idx}>{para}</p>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {section.image && (
+                <div className='relative mx-auto w-full max-w-sm lg:max-w-md aspect-square overflow-hidden rounded-2xl border border-border/80 bg-card shadow-md'>
+                  <Image
+                    src={section.image.src}
+                    alt={section.image.alt}
+                    fill
+                    sizes='(max-width: 1024px) 100vw, 35vw'
+                    className='object-cover'
+                  />
+                </div>
               )}
             </div>
-
-            {section.paragraphs && section.paragraphs.length > 0 && (
-              <div className='max-w-3xl space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed'>
-                {section.paragraphs.map((para, idx) => (
-                  <p key={idx}>{para}</p>
-                ))}
-              </div>
-            )}
 
             {section.calloutQuote && (
               <div className='flex justify-center pt-2'>
