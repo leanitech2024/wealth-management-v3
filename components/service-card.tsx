@@ -1,5 +1,14 @@
 import { services } from '@/constants';
 import { getRemoteImage, getLocalImage } from '@/lib/plaiceholder';
+import {
+  Briefcase,
+  Building2,
+  Globe,
+  Landmark,
+  ScrollText,
+  ShieldCheck,
+  TrendingUp,
+} from 'lucide-react';
 import Image from 'next/image';
 import SpotlightCard from './extends/spotlight-card';
 import ServiceDrawer from './service-drawer';
@@ -12,8 +21,19 @@ import {
   CardTitle,
 } from './ui/card';
 
+function getServiceIcon(title: string) {
+  if (title.includes('Mutual')) return TrendingUp;
+  if (title === 'AIF') return Building2;
+  if (title.includes('Portfolio Management Services')) return Briefcase;
+  if (title.includes('GIFT City')) return Globe;
+  if (title.includes('Fixed Income')) return Landmark;
+  if (title.includes('Insurance')) return ShieldCheck;
+  return ScrollText;
+}
+
 export default async function ServiceCard(props: (typeof services)[number]) {
   const { title, description, cover } = props;
+  const Icon = getServiceIcon(title);
 
   // const { base64 } = await getLocalImage(cover);
   const { base64 } = cover.startsWith('/') 
@@ -34,6 +54,9 @@ export default async function ServiceCard(props: (typeof services)[number]) {
         data-aos-anchor-placement='center-bottom'
         className='flex flex-col border rounded-xl overflow-hidden shadow-none gap-4 pb-0 h-full'>
         <CardHeader>
+          <div className='mx-auto mb-2 size-10 flex items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20'>
+            <Icon className='size-5' />
+          </div>
           <CardTitle>
             <h3 className='text-base md:text-lg xl:text-xl font-semibold tracking-tight'>
               {title}
