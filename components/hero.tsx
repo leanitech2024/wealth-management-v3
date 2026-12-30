@@ -3,7 +3,7 @@
 import { BackgroundPattern } from '@/components/extends/background-pattern';
 import Link from 'next/link';
 import { AuroraText } from './extends/aurora-text';
-import { LazyBrochureDownload } from './lazy-components';
+// import { LazyBrochureDownload } from './lazy-components';
 import { ShadCNShinyButton } from './extends/shadcn-shiny-btn';
 import { buttonVariants } from './ui/button';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -117,7 +117,7 @@ export default function Hero() {
               Take a free consultation
             </Link>
           </ResponsiveButton>
-          <LazyBrochureDownload />
+          {/* <LazyBrochureDownload /> */}
           <ResponsiveButton
             asChild
             className='rounded-full! h-11! md:h-12! cursor-pointer flex! items-center! justify-center! py-0! gap-2!'>
