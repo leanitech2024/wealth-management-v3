@@ -2,6 +2,7 @@
 
 import { BackgroundPattern } from '@/components/extends/background-pattern';
 import Link from 'next/link';
+import { useEffect, useRef } from 'react';
 import { AuroraText } from './extends/aurora-text';
 // import { LazyBrochureDownload } from './lazy-components';
 import { ShadCNShinyButton } from './extends/shadcn-shiny-btn';
@@ -59,6 +60,75 @@ const heroServiceTabs = [
 
 export default function Hero() {
   const isMobile = useIsMobile();
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const isPausedRef = useRef(false);
+
+  useEffect(() => {
+    const el = tabsRef.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let rafId = 0;
+    let lastTime = 0;
+    let resumeTimeout: ReturnType<typeof setTimeout> | undefined;
+
+    const SPEED_PX_PER_SEC = 40;
+
+    const step = (time: number) => {
+      if (!lastTime) lastTime = time;
+      const dt = Math.min((time - lastTime) / 1000, 0.05);
+      lastTime = time;
+
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (maxScroll > 2 && !isPausedRef.current) {
+        el.scrollLeft += SPEED_PX_PER_SEC * dt;
+        const firstOriginal = el.children[0] as HTMLElement | undefined;
+        const firstClone = el.children[heroServiceTabs.length] as HTMLElement | undefined;
+        const loopWidth =
+          firstOriginal && firstClone && firstClone.offsetLeft > firstOriginal.offsetLeft
+            ? firstClone.offsetLeft - firstOriginal.offsetLeft
+            : el.scrollWidth / 2;
+
+        if (el.scrollLeft >= loopWidth) {
+          el.scrollLeft -= loopWidth;
+        }
+      }
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    const handleUserPause = () => {
+      isPausedRef.current = true;
+      if (resumeTimeout) clearTimeout(resumeTimeout);
+    };
+
+    const handleUserResume = () => {
+      if (resumeTimeout) clearTimeout(resumeTimeout);
+      resumeTimeout = setTimeout(() => {
+        isPausedRef.current = false;
+      }, 1500);
+    };
+
+    el.addEventListener('mouseenter', handleUserPause);
+    el.addEventListener('mouseleave', handleUserResume);
+    el.addEventListener('touchstart', handleUserPause, { passive: true });
+    el.addEventListener('touchend', handleUserResume, { passive: true });
+    el.addEventListener('focusin', handleUserPause);
+    el.addEventListener('focusout', handleUserResume);
+
+    rafId = requestAnimationFrame(step);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (resumeTimeout) clearTimeout(resumeTimeout);
+      el.removeEventListener('mouseenter', handleUserPause);
+      el.removeEventListener('mouseleave', handleUserResume);
+      el.removeEventListener('touchstart', handleUserPause);
+      el.removeEventListener('touchend', handleUserResume);
+      el.removeEventListener('focusin', handleUserPause);
+      el.removeEventListener('focusout', handleUserResume);
+    };
+  }, []);
 
   return (
     <section
@@ -88,9 +158,10 @@ export default function Hero() {
 
         {/* Service Card Navigation (sp-tabs style) */}
         <div
+          ref={tabsRef}
           role='navigation'
           aria-label='Services quick navigation'
-          className='flex flex-nowrap lg:grid lg:grid-cols-7 justify-start lg:justify-center gap-2.5 sm:gap-3 pt-2 pb-2 overflow-x-auto lg:overflow-visible snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
+          className='no-scrollbar flex flex-nowrap lg:grid lg:grid-cols-7 justify-start lg:justify-center gap-2.5 sm:gap-3 pt-2 pb-2 overflow-x-auto lg:overflow-visible'>
           {heroServiceTabs.map((item) => {
             const Icon = item.icon;
             return (
@@ -98,7 +169,25 @@ export default function Hero() {
                 key={item.label}
                 href={item.href}
                 scroll={!item.href.startsWith('/?')}
-                className='group shrink-0 snap-start flex flex-col items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-border/80 bg-card/95 backdrop-blur-sm px-3 py-3 sm:py-4 min-w-[110px] sm:min-w-[126px] lg:min-w-0 lg:w-full shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-md'>
+                className='group shrink-0 flex flex-col items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-border/80 bg-card/95 backdrop-blur-sm px-3 py-3 sm:py-4 min-w-[110px] sm:min-w-[126px] lg:min-w-0 lg:w-full shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-md'>
+                <Icon className='size-5 sm:size-6 text-primary dark:text-accent transition-transform duration-200 group-hover:scale-110' />
+                <span className='text-xs sm:text-sm font-semibold text-card-foreground leading-tight text-center whitespace-nowrap'>
+                  {item.label}
+                </span>
+                <span className='h-0.5 w-6 sm:w-8 rounded-full bg-transparent group-hover:bg-accent transition-colors duration-200' />
+              </Link>
+            );
+          })}
+          {heroServiceTabs.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={`${item.label}-clone`}
+                href={item.href}
+                scroll={!item.href.startsWith('/?')}
+                aria-hidden='true'
+                tabIndex={-1}
+                className='group shrink-0 flex lg:hidden flex-col items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-2xl border border-border/80 bg-card/95 backdrop-blur-sm px-3 py-3 sm:py-4 min-w-[110px] sm:min-w-[126px] shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-md'>
                 <Icon className='size-5 sm:size-6 text-primary dark:text-accent transition-transform duration-200 group-hover:scale-110' />
                 <span className='text-xs sm:text-sm font-semibold text-card-foreground leading-tight text-center whitespace-nowrap'>
                   {item.label}
