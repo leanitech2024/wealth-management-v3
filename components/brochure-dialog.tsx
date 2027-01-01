@@ -13,6 +13,8 @@ import {
 import { IconPdf } from '@tabler/icons-react';
 import { useEffect, useMemo, useState, useTransition } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
+import 'react-pdf/dist/Page/AnnotationLayer.css';
+import 'react-pdf/dist/Page/TextLayer.css';
 
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';

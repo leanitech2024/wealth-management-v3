@@ -21,8 +21,8 @@ export default function Blogs() {
           data-aos='fade-bottom'
           asChild
           className='rounded-full gap-2'>
-          <Link scroll={true} href={'/blogs'} aria-label='View all blogs'>
-            See More <ArrowRightIcon />
+          <Link scroll={true} href={'/blogs'} aria-label='Explore all blogs'>
+            Explore All Blogs <ArrowRightIcon />
           </Link>
         </ResponsiveButton>
       </div>

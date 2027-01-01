@@ -17,22 +17,18 @@ import { LazyWhatsappWidget } from '@/components/lazy-components';
 import VercelProducts from '@/components/vercel-products';
 import AOSProvider from '@/providers/aos-provider';
 import ScrollToTop from '@/components/scroll-to-top';
-import 'react-pdf/dist/Page/AnnotationLayer.css';
-import 'react-pdf/dist/Page/TextLayer.css';
 
 const fontSans = Inter({
   variable: '--font-sans',
   subsets: ['latin'],
   display: 'swap',
-  adjustFontFallback: false,
 });
 
 const fontHeading = Cormorant_Garamond({
   variable: '--font-heading',
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
-  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -108,10 +104,10 @@ export default function RootLayout({
     <html lang='en' data-scroll-behavior='smooth' suppressHydrationWarning>
       <head>
         <Script
-          strategy='beforeInteractive'
+          strategy='afterInteractive'
           src='https://www.googletagmanager.com/gtag/js?id=G-897659Y63B'
         />
-        <Script id='google-analytics' strategy='beforeInteractive'>
+        <Script id='google-analytics' strategy='afterInteractive'>
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}

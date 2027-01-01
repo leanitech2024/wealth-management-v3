@@ -27,7 +27,7 @@ export function GlobalContactSheet() {
           WebkitBorderTopRightRadius: '0.5rem',
           WebkitBorderBottomRightRadius: '0.5rem',
         }}
-        aria-label="Open Contact Form"
+        aria-label="Contact Us - Open Contact Form"
       >
         <span 
           className="inline-block font-medium tracking-wider text-sm uppercase whitespace-nowrap rotate-180" 

@@ -201,9 +201,9 @@ export function HoverFooter() {
           {/* Footer link sections */}
           {footerLinks.map((section) => (
             <div key={section.title}>
-              <h4 className='text-primary dark:text-white text-lg font-semibold mb-6'>
+              <h3 className='text-primary dark:text-white text-lg font-semibold mb-6'>
                 {section.title}
-              </h4>
+              </h3>
               <ul className='space-y-3'>
                 {section.links.map((link) => (
                   <li key={link.id} className='relative'>
@@ -225,9 +225,9 @@ export function HoverFooter() {
 
           {/* Contact section */}
           <div className={'space-y-6'}>
-            <h4 className='text-primary dark:text-white text-lg font-semibold mb-6'>
+            <h3 className='text-primary dark:text-white text-lg font-semibold mb-6'>
               Let&apos;s Connect
-            </h4>
+            </h3>
             <ul className='space-y-4'>
               {contactInfo.map((item) => (
                 <li key={item.id} className='flex items-center space-x-3'>

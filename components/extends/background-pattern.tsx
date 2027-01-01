@@ -1,5 +1,6 @@
 'use client';
 
+import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
 import { useTheme } from 'next-themes';
 import DotPattern from './dot-pattern';
@@ -7,6 +8,7 @@ import Particles from './particles';
 
 export const BackgroundPattern = () => {
   const { resolvedTheme } = useTheme();
+  const isMobile = useIsMobile();
   const isLightTheme = resolvedTheme === 'light';
 
   return (
@@ -24,7 +26,7 @@ export const BackgroundPattern = () => {
       />
       <Particles
         className='absolute inset-0'
-        quantity={100}
+        quantity={isMobile ? 35 : 80}
         ease={80}
         color={isLightTheme ? '#000' : '#fff'}
         refresh

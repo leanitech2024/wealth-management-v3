@@ -15,16 +15,18 @@ export default function Logo({ className }: LogoProps) {
         src="/Ascent_Wealth_Light_Version_Logo.webp"
         alt="Ascent Wealth"
         className={`${logoClass} dark:hidden`}
-        width={1920}
-        height={544}
+        width={1280}
+        height={363}
+        sizes="240px"
         priority
       />
       <Image
         src="/Ascent_Wealth_Dark_Version_Logo.webp"
         alt="Ascent Wealth"
         className={`${logoClass} hidden dark:block`}
-        width={1920}
-        height={544}
+        width={1280}
+        height={363}
+        sizes="240px"
         priority
       />
     </>

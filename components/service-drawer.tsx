@@ -43,7 +43,7 @@ export default function ServiceDrawer(props: ServiceDrawerProps) {
       variant={triggerVariant}
       className={
         triggerClassName ||
-        'underline underline-offset-2 hover:no-underline h-fit! px-0! rounded-none!'
+        'underline underline-offset-2 hover:no-underline h-fit! px-0! rounded-none! dark:text-accent'
       }>
       <Link scroll={Boolean(href)} href={targetHref}>
         {triggerText} {showIcon && <ArrowRightIcon className='size-4' />}

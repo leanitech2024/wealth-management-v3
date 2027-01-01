@@ -6,6 +6,10 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 const isDev = process.env.NODE_ENV === 'development';
 
 export default function VercelProducts() {
+  if (!process.env.NEXT_PUBLIC_VERCEL_ENV) {
+    return null;
+  }
+
   return (
     <>
       <Analytics
